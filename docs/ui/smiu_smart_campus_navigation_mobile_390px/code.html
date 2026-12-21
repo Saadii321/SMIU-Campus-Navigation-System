@@ -1,0 +1,509 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMIU Smart Campus Navigation — Mobile (390px)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1E40AF',
+        'primary-container': '#EFF6FF',
+        'on-primary-container': '#1E3A8A',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#115E59',
+        'surface': '#F8FAFC',
+        'on-surface': '#14213D',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#E2E8F0',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#115E59',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'accent-amber': '#D97706',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'step-highlight': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'step-highlight': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'step-highlight': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant sticky top-0 z-20">
+      <div class="px-gutter-md py-3 flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-9 h-9 rounded-lg bg-primary flex items-center justify-center text-on-primary shrink-0">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">explore</span>
+            </div>
+            <div>
+              <h1 class="font-headline text-headline-lg-mobile text-on-surface" data-design-text-token="headline-lg-mobile">SMIU Smart Campus Navigation</h1>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">AI-Powered Campus Route Finder</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <!-- Backend Connection Status -->
+          <span id="m-backend-status-badge" data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm">
+            <span id="m-backend-status-dot" class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span id="m-backend-status-text" data-design-text-token="label-sm">Backend Connected</span>
+          </span>
+
+          <!-- Mobile State Selector -->
+          <label class="flex items-center gap-1.5">
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">State:</span>
+            <select id="m-state-select" class="rounded border border-outline-variant bg-surface-container-low px-2 py-1 font-label text-label-sm text-on-surface focus:border-primary focus-visible:ring-2 focus-visible:ring-primary focus:outline-none">
+              <option value="initial">Initial</option>
+              <option value="loading">Loading</option>
+              <option value="route" selected>Route Found</option>
+              <option value="exploration">Exploration</option>
+              <option value="comparison">Comparison</option>
+              <option value="no-route">No Route</option>
+              <option value="error">Error</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Main Content -->
+    <main class="flex-1 px-gutter-md py-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Dynamic State Alert Banner -->
+      <div id="m-state-alert-banner" hidden>
+        <div id="m-state-alert-inner" role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="flex items-start gap-gutter-sm p-gutter-md rounded-lg bg-primary-container border border-outline-variant text-on-primary-container">
+          <span id="m-state-alert-icon" class="material-symbols-outlined text-[20px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+          <span id="m-state-alert-text" class="font-body text-body-sm" data-design-text-token="body-sm">Select a start location and destination.</span>
+        </div>
+      </div>
+
+      <!-- Route Configuration Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <header>
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Route Configuration</h2>
+        </header>
+
+        <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-1 w-full">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Start Location</span>
+          <select class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <option value="main-building" selected data-design-text-token="body-md">SMIU Main Building</option>
+            <option value="fountain-garden" data-design-text-token="body-md">Fountain Garden</option>
+            <option value="talpur-house" data-design-text-token="body-md">Talpur House</option>
+            <option value="it-tower" data-design-text-token="body-md">IT Tower</option>
+          </select>
+        </label>
+
+        <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-1 w-full">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Destination</span>
+          <select class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none">
+            <option value="main-building" data-design-text-token="body-md">SMIU Main Building</option>
+            <option value="fountain-garden" data-design-text-token="body-md">Fountain Garden</option>
+            <option value="talpur-house" data-design-text-token="body-md">Talpur House</option>
+            <option value="it-tower" selected data-design-text-token="body-md">IT Tower</option>
+          </select>
+        </label>
+
+        <fieldset class="flex flex-col gap-1.5">
+          <legend class="font-label text-label-md text-on-surface mb-1" data-design-text-token="label-md">Search Algorithm</legend>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <label class="cursor-pointer">
+              <input type="radio" name="m-algorithm" value="BFS" class="peer sr-only">
+              <span class="flex items-center justify-center py-2 px-3 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md peer-checked:bg-primary-container peer-checked:border-primary peer-checked:text-on-primary-container" data-design-text-token="label-md">BFS</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="m-algorithm" value="DFS" class="peer sr-only">
+              <span class="flex items-center justify-center py-2 px-3 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md peer-checked:bg-primary-container peer-checked:border-primary peer-checked:text-on-primary-container" data-design-text-token="label-md">DFS</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="m-algorithm" value="A*" checked class="peer sr-only">
+              <span class="flex items-center justify-center py-2 px-3 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md peer-checked:bg-primary-container peer-checked:border-primary peer-checked:text-on-primary-container" data-design-text-token="label-md">A*</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button id="m-find-route-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span>
+            <span data-design-text-token="label-lg">Find Route</span>
+          </button>
+          <button id="m-compare-all-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+            <span data-design-text-token="label-lg">Compare All Algorithms</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Schematic Campus Map Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Schematic Campus Network</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">North-up · Uniform scale</p>
+          </div>
+          <span class="font-mono text-mono-sm text-on-surface bg-surface-container-low border border-outline-variant rounded px-2 py-1" data-design-text-token="mono-sm">N ↑</span>
+        </header>
+
+        <div class="relative w-full bg-surface rounded-lg border border-outline-variant overflow-hidden">
+          <div id="m-map-loading-overlay" hidden class="absolute inset-0 bg-surface-container-lowest/80 z-10 flex flex-col items-center justify-center gap-gutter-xs">
+            <span class="material-symbols-outlined text-[28px] text-primary animate-spin" aria-hidden="true">progress_activity</span>
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Computing route...</span>
+          </div>
+
+          <svg viewBox="0 0 800 320" class="w-full h-auto block" role="img" aria-label="SMIU Schematic Campus Network Map">
+            <defs>
+              <pattern id="m-campus-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#E2E8F0" stroke-width="0.75"></path>
+              </pattern>
+            </defs>
+            <rect width="800" height="320" fill="url(#m-campus-grid)"></rect>
+            <g stroke="#CBD5E1" stroke-width="4" stroke-linecap="round">
+              <line x1="102.22" y1="160.50" x2="100.00" y2="198.94"></line>
+              <line x1="100.00" y1="198.94" x2="353.05" y2="235.51"></line>
+              <line x1="353.05" y1="235.51" x2="700.00" y2="85.00"></line>
+            </g>
+            <g id="m-route-edges" stroke="#1D4ED8" stroke-width="5" stroke-linecap="round">
+              <line id="m-edge-1" x1="102.22" y1="160.50" x2="100.00" y2="198.94"></line>
+              <line id="m-edge-2" x1="100.00" y1="198.94" x2="353.05" y2="235.51"></line>
+              <line id="m-edge-3" x1="353.05" y1="235.51" x2="700.00" y2="85.00"></line>
+            </g>
+            <g font-family="&#39;Source Code Pro&#39;, monospace" font-size="13" font-weight="600" text-anchor="middle">
+              <rect x="20" y="167" width="66" height="22" rx="4" fill="#FFFFFF" stroke="#E2E8F0"></rect>
+              <text x="53" y="182" fill="#14213D">12.93 m</text>
+              <rect x="190" y="226" width="74" height="22" rx="4" fill="#FFFFFF" stroke="#E2E8F0"></rect>
+              <text x="227" y="241" fill="#14213D">105.93 m</text>
+              <rect x="490" y="130" width="74" height="22" rx="4" fill="#FFFFFF" stroke="#E2E8F0"></rect>
+              <text x="527" y="145" fill="#14213D">127.29 m</text>
+            </g>
+            <g>
+              <circle id="m-halo-main" cx="102.22" cy="160.50" r="19" fill="#CCFBF1" stroke="#0F766E" stroke-width="2"></circle>
+              <circle id="m-halo-fountain" cx="100.00" cy="198.94" r="19" fill="#CCFBF1" stroke="#0F766E" stroke-width="2"></circle>
+              <circle id="m-halo-talpur" cx="353.05" cy="235.51" r="19" fill="#CCFBF1" stroke="#0F766E" stroke-width="2"></circle>
+            </g>
+            <g>
+              <circle cx="102.22" cy="160.50" r="11" fill="#1D4ED8" stroke="#FFFFFF" stroke-width="2.5"></circle>
+              <text x="102.22" y="128" text-anchor="middle" font-family="&#39;Inter&#39;, sans-serif" font-size="16" font-weight="700" fill="#14213D">SMIU Main Building</text>
+
+              <circle cx="100.00" cy="198.94" r="10" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.5"></circle>
+              <text x="100.00" y="236" text-anchor="middle" font-family="&#39;Inter&#39;, sans-serif" font-size="15" font-weight="600" fill="#14213D">Fountain Garden</text>
+
+              <circle cx="353.05" cy="235.51" r="10" fill="#0F766E" stroke="#FFFFFF" stroke-width="2.5"></circle>
+              <text x="353.05" y="272" text-anchor="middle" font-family="&#39;Inter&#39;, sans-serif" font-size="15" font-weight="600" fill="#14213D">Talpur House</text>
+
+              <circle cx="700.00" cy="85.00" r="11" fill="#D97706" stroke="#FFFFFF" stroke-width="2.5"></circle>
+              <text x="690.00" y="54" text-anchor="end" font-family="&#39;Inter&#39;, sans-serif" font-size="16" font-weight="700" fill="#14213D">IT Tower</text>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Mobile Search Visualization Controls -->
+        <div class="bg-surface-container-low border border-outline-variant rounded-lg p-gutter-sm flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-xs">
+              <button id="m-viz-play-btn" type="button" aria-label="Play or pause exploration" class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary">
+                <span id="m-viz-play-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">play_arrow</span>
+              </button>
+              <button id="m-viz-prev-btn" type="button" aria-label="Previous step" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-lowest text-on-surface border border-outline-variant">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">skip_previous</span>
+              </button>
+              <button id="m-viz-next-btn" type="button" aria-label="Next step" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-lowest text-on-surface border border-outline-variant">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">skip_next</span>
+              </button>
+              <button id="m-viz-restart-btn" type="button" aria-label="Restart exploration" class="inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-lowest text-on-surface border border-outline-variant">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">replay</span>
+              </button>
+            </div>
+            <span id="m-viz-step-indicator" class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">Step 3 / 3</span>
+          </div>
+          <input id="m-viz-slider" type="range" min="0" max="3" value="3" aria-label="Exploration progress" class="w-full accent-secondary">
+        </div>
+      </section>
+
+      <!-- Mobile Route Results Card -->
+      <section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <header class="flex items-center justify-between gap-gutter-sm">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Route Results</h2>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">A* Search Telemetry</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Optimal</span>
+        </header>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="p-gutter-sm rounded bg-surface-container-low border border-outline-variant">
+            <span class="block font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Distance</span>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">246.15 m</span>
+          </div>
+          <div class="p-gutter-sm rounded bg-surface-container-low border border-outline-variant">
+            <span class="block font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Total Hops</span>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">3</span>
+          </div>
+          <div class="p-gutter-sm rounded bg-surface-container-low border border-outline-variant">
+            <span class="block font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Nodes Expanded</span>
+            <span class="font-mono text-mono-md text-secondary tabular-nums" data-design-text-token="mono-md">3</span>
+          </div>
+          <div class="p-gutter-sm rounded bg-surface-container-low border border-outline-variant">
+            <span class="block font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Execution Time</span>
+            <span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">-- ms (Live)</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Ordered Route Itinerary</h3>
+          <ol class="flex flex-col gap-gutter-sm">
+            <li class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-5 h-5 rounded-full bg-primary text-on-primary flex items-center justify-center font-mono text-mono-sm" data-design-text-token="mono-sm">1</span>
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">SMIU Main Building</span>
+              </div>
+              <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Start</span>
+            </li>
+            <li class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-5 h-5 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-mono text-mono-sm" data-design-text-token="mono-sm">2</span>
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Fountain Garden</span>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+12.93 m</span>
+            </li>
+            <li class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-5 h-5 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-mono text-mono-sm" data-design-text-token="mono-sm">3</span>
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">Talpur House</span>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+105.93 m</span>
+            </li>
+            <li class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-5 h-5 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center font-mono text-mono-sm" data-design-text-token="mono-sm">4</span>
+                <span class="font-body text-body-sm text-on-surface" data-design-text-token="body-sm">IT Tower</span>
+              </div>
+              <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">+127.29 m</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Mobile Algorithm Comparison Cards -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Algorithm Comparison</h2>
+
+        <!-- BFS -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between">
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">BFS</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Route Found</span>
+          </header>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div><span class="block font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Distance</span><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">246.15 m</span></div>
+            <div><span class="block font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Hops / Expanded</span><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">3 / 3</span></div>
+            <div><span class="block font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Execution Time</span><span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">-- ms (Live)</span></div>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant">
+            <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded bg-surface-container-low text-primary font-label text-label-md" data-design-text-token="label-md">Show on Map</button>
+          </footer>
+        </article>
+
+        <!-- DFS -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between">
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">DFS</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Route Found</span>
+          </header>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div><span class="block font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Distance</span><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">246.15 m</span></div>
+            <div><span class="block font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Hops / Expanded</span><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">3 / 3</span></div>
+            <div><span class="block font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Execution Time</span><span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">-- ms (Live)</span></div>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant">
+            <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded bg-surface-container-low text-primary font-label text-label-md" data-design-text-token="label-md">Show on Map</button>
+          </footer>
+        </article>
+
+        <!-- A* -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container-lowest border-2 border-primary rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <header class="flex items-center justify-between">
+            <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">A*</h3>
+            <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Route Found</span>
+          </header>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div><span class="block font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Distance</span><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">246.15 m</span></div>
+            <div><span class="block font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Hops / Expanded</span><span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">3 / 3</span></div>
+            <div><span class="block font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Execution Time</span><span class="font-mono text-mono-md text-on-surface-variant tabular-nums" data-design-text-token="mono-md">-- ms (Live)</span></div>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant">
+            <button type="button" class="w-full inline-flex items-center justify-center gap-gutter-xs px-3 py-2 rounded bg-primary-container text-on-primary-container font-label text-label-md" data-design-text-token="label-md">Showing on Map</button>
+          </footer>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      let step = 3;
+      const slider = document.getElementById('m-viz-slider');
+      const indicator = document.getElementById('m-viz-step-indicator');
+      const halos = [
+        document.getElementById('m-halo-main'),
+        document.getElementById('m-halo-fountain'),
+        document.getElementById('m-halo-talpur')
+      ];
+      const edges = [
+        document.getElementById('m-edge-1'),
+        document.getElementById('m-edge-2'),
+        document.getElementById('m-edge-3')
+      ];
+
+      function renderStep(next) {
+        step = Math.max(0, Math.min(3, next));
+        slider.value = step;
+        indicator.textContent = 'Step ' + step + ' / 3';
+        halos.forEach((h, i) => i < step ? h.removeAttribute('hidden') : h.setAttribute('hidden', ''));
+        edges.forEach((e, i) => i < step ? e.removeAttribute('hidden') : e.setAttribute('hidden', ''));
+      }
+
+      document.getElementById('m-viz-prev-btn').addEventListener('click', () => renderStep(step - 1));
+      document.getElementById('m-viz-next-btn').addEventListener('click', () => renderStep(step + 1));
+      document.getElementById('m-viz-restart-btn').addEventListener('click', () => renderStep(0));
+      slider.addEventListener('input', (e) => renderStep(Number(e.target.value)));
+
+      const stateSelect = document.getElementById('m-state-select');
+      const alertBanner = document.getElementById('m-state-alert-banner');
+      const alertInner = document.getElementById('m-state-alert-inner');
+      const alertIcon = document.getElementById('m-state-alert-icon');
+      const alertText = document.getElementById('m-state-alert-text');
+      const loadingOverlay = document.getElementById('m-map-loading-overlay');
+      const statusBadge = document.getElementById('m-backend-status-badge');
+      const statusDot = document.getElementById('m-backend-status-dot');
+      const statusText = document.getElementById('m-backend-status-text');
+
+      function applyState(state) {
+        stateSelect.value = state;
+        loadingOverlay.setAttribute('hidden', '');
+        alertBanner.setAttribute('hidden', '');
+        statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+        statusDot.className = 'w-2 h-2 rounded-full bg-success';
+        statusText.textContent = 'Backend Connected';
+
+        if (state === 'initial') {
+          alertBanner.removeAttribute('hidden');
+          alertInner.className = 'flex items-start gap-gutter-sm p-gutter-md rounded-lg bg-primary-container border border-outline-variant text-on-primary-container';
+          alertIcon.textContent = 'info';
+          alertText.textContent = 'Select a start location and destination, then tap Find Route.';
+          renderStep(0);
+        } else if (state === 'loading') {
+          loadingOverlay.removeAttribute('hidden');
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm';
+          statusDot.className = 'w-2 h-2 rounded-full bg-warning';
+          statusText.textContent = 'Computing Route';
+        } else if (state === 'exploration') {
+          renderStep(2);
+        } else if (state === 'no-route') {
+          alertBanner.removeAttribute('hidden');
+          alertInner.className = 'flex items-start gap-gutter-sm p-gutter-md rounded-lg bg-warning-container border border-warning/20 text-on-warning-container';
+          alertIcon.textContent = 'warning';
+          alertText.textContent = 'No route found for the selected nodes.';
+          renderStep(0);
+        } else if (state === 'error') {
+          alertBanner.removeAttribute('hidden');
+          alertInner.className = 'flex items-start gap-gutter-sm p-gutter-md rounded-lg bg-error-container border border-error/20 text-on-error-container';
+          alertIcon.textContent = 'error';
+          alertText.textContent = 'Unable to reach the routing backend. Check connection and retry.';
+          statusBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label text-label-sm';
+          statusDot.className = 'w-2 h-2 rounded-full bg-error';
+          statusText.textContent = 'Backend Offline';
+        } else {
+          renderStep(3);
+        }
+      }
+
+      stateSelect.addEventListener('change', (e) => applyState(e.target.value));
+      document.getElementById('m-find-route-btn').addEventListener('click', () => applyState('route'));
+      document.getElementById('m-compare-all-btn').addEventListener('click', () => applyState('comparison'));
+      renderStep(3);
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,559 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SMIU Smart Campus Navigation — Mobile (390px)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#1D4ED8',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#1E40AF',
+        'primary-container': '#EFF6FF',
+        'on-primary-container': '#1E3A8A',
+        'secondary': '#0F766E',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#CCFBF1',
+        'on-secondary-container': '#115E59',
+        'surface': '#F8FAFC',
+        'on-surface': '#14213D',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F1F5F9',
+        'surface-container': '#E2E8F0',
+        'surface-container-high': '#CBD5E1',
+        'on-surface-variant': '#475569',
+        'outline': '#64748B',
+        'outline-variant': '#CBD5E1',
+        'success': '#0F766E',
+        'on-success': '#FFFFFF',
+        'success-container': '#CCFBF1',
+        'on-success-container': '#115E59',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#92400E',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#991B1B',
+        'accent-amber': '#D97706',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'headline': ['"Inter"', 'system-ui', 'sans-serif'],
+        'body': ['"Inter"', 'system-ui', 'sans-serif'],
+        'label': ['"Inter"', 'system-ui', 'sans-serif'],
+        'mono': ['"Inter"', 'system-ui', 'sans-serif'],
+      },
+      fontSize: {
+        'headline-lg': ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-lg-mobile': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'headline-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'step-highlight': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'step-highlight': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'step-highlight': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+<style>
+[hidden] { display: none !important; }
+:where(button, select, input):focus-visible, input:focus-visible + span {
+  outline: 2px solid #1D4ED8;
+  outline-offset: 3px;
+}
+:where(button, select, input):disabled { opacity: .58; cursor: not-allowed; }
+.preview-state[aria-pressed="true"], .show-on-map[aria-pressed="true"] {
+  color: #1D4ED8; background: #EFF6FF; box-shadow: inset 0 0 0 1px #1D4ED8;
+}
+.preview-state, .show-on-map, #viz-controls button { min-height: 40px; }
+#viz-controls button { width: 44px; min-height: 44px; }
+.map-plot { position: relative; }
+.map-point-label {
+  position: absolute;
+  z-index: 1;
+  max-width: 46%;
+  font: 600 .75rem/1.2 Inter, system-ui, sans-serif;
+  color: #14213D;
+  background: #F8FAFC;
+  padding: 2px 4px;
+  border-radius: 4px;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 8px));
+}
+.map-point-label::after {
+  content: ""; position: absolute; top: 100%; left: 50%;
+  height: 7px; border-left: 1px solid #64748B;
+}
+.map-point-label--west { transform: translate(-18%, calc(-100% - 8px)); }
+.map-point-label--west::after { left: 18%; }
+.map-point-label--east { transform: translate(-85%, calc(-100% - 8px)); }
+.map-point-label--east::after { left: 85%; }
+.map-point-label--below { transform: translate(-50%, 9px); }
+.map-point-label--below::after { top: auto; bottom: 100%; }
+.map-point-label--below.map-point-label--west { transform: translate(-18%, 9px); }
+.map-point-label--below.map-point-label--east { transform: translate(-85%, 9px); }
+.map-point-label--stagger { transform: translate(-45%, 20px); }
+.map-point-label--stagger::after { height: 18px; left: 45%; }
+.point-role { display: block; color: #475569; font-size: .6875rem; }
+.panel-legend { display: flex; flex-wrap: wrap; gap: .4rem 1rem; }
+@media (max-width: 479px) {
+  #preview-header { position: static; }
+  #viz-controls { gap: .5rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+.link-list li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.1rem .6rem;}</style>
+</head><body class="bg-surface text-on-surface font-body antialiased">
+<header id="preview-header" class="sticky top-0 z-20 border-b border-outline-variant bg-white">
+      <div class="max-w-[1440px] mx-auto px-gutter-md py-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 shrink-0 rounded-lg bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">explore</span>
+          </div>
+          <div><h1 class="font-headline text-headline-lg-mobile">SMIU Smart Campus Navigation</h1>
+            <p class="font-body text-body-sm text-on-surface-variant">Campus route finder</p></div>
+        </div>
+        <div class="flex min-w-0 flex-wrap items-center gap-gutter-sm"><span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Design preview</span><label class="flex min-w-0 items-center gap-2 font-label text-label-sm">State <select id="preview-state-select" class="min-w-0 max-w-full rounded border-outline-variant bg-white px-2 py-1 text-label-sm"><option value="initial">Initial</option><option value="campus-loading">Campus data loading</option><option value="pending">Search pending</option><option value="compare-pending">Comparison pending</option><option value="route">Route found</option><option value="comparison">Comparison</option><option value="exploration">Exploration</option><option value="same">Same location</option><option value="no-route">No route</option><option value="unknown">Unknown location (404)</option><option value="invalid">Invalid input (422)</option><option value="error">Retryable error</option></select></label></div>
+      </div>
+    </header>
+<main class="max-w-[1440px] mx-auto px-gutter-md py-gutter-md flex flex-col gap-gutter-md"><div id="state-banner" class="rounded-lg border border-outline-variant bg-primary-container p-gutter-md">
+      <p id="state-message" role="status" class="text-body-sm">Choose a start location and destination.</p>
+      <button id="retry" class="rounded border border-outline-variant bg-white px-3 py-2 font-label text-label-md text-primary hover:bg-primary-container mt-2" type="button" hidden>Retry</button>
+    </div><section data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest border border-outline-variant rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+        <header>
+          <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Route Configuration</h2>
+        </header>
+
+        <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-1 w-full">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Start Location</span>
+          <select id="start-select" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" aria-describedby="start-select-error"><option value="" selected>Select a start</option>
+            <option value="smiu-main-building" data-design-text-token="body-md">SMIU Main Building</option>
+            <option value="fountain-garden" data-design-text-token="body-md">Fountain Garden</option>
+            <option value="talpur-house" data-design-text-token="body-md">Talpur House</option>
+            <option value="it-tower" data-design-text-token="body-md">IT Tower</option>
+          </select><span id="start-select-error" class="text-body-sm text-error" hidden></span>
+        </label>
+
+        <label data-component-id="select-native" data-component-type="select" data-component-variant="native" class="flex flex-col gap-1 w-full">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Destination</span>
+          <select id="dest-select" class="w-full rounded border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20 focus:outline-none" aria-describedby="dest-select-error"><option value="" selected>Select a destination</option>
+            <option value="smiu-main-building" data-design-text-token="body-md">SMIU Main Building</option>
+            <option value="fountain-garden" data-design-text-token="body-md">Fountain Garden</option>
+            <option value="talpur-house" data-design-text-token="body-md">Talpur House</option>
+            <option value="it-tower" data-design-text-token="body-md">IT Tower</option>
+          </select><span id="dest-select-error" class="text-body-sm text-error" hidden></span>
+        </label>
+
+        <fieldset aria-describedby="algorithm-help" class="flex flex-col gap-1.5">
+          <legend class="font-label text-label-md text-on-surface mb-1" data-design-text-token="label-md">Search Algorithm</legend>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <label class="cursor-pointer">
+              <input type="radio" name="algorithm" value="bfs" class="peer sr-only">
+              <span class="flex items-center justify-center py-2 px-3 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md peer-checked:bg-primary-container peer-checked:border-primary peer-checked:text-on-primary-container" data-design-text-token="label-md">BFS</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="algorithm" value="dfs" class="peer sr-only">
+              <span class="flex items-center justify-center py-2 px-3 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md peer-checked:bg-primary-container peer-checked:border-primary peer-checked:text-on-primary-container" data-design-text-token="label-md">DFS</span>
+            </label>
+            <label class="cursor-pointer">
+              <input type="radio" name="algorithm" value="astar" checked class="peer sr-only">
+              <span class="flex items-center justify-center py-2 px-3 rounded border border-outline-variant bg-surface-container-lowest text-on-surface font-label text-label-md peer-checked:bg-primary-container peer-checked:border-primary peer-checked:text-on-primary-container" data-design-text-token="label-md">A*</span>
+            </label>
+          </div>
+          <p id="algorithm-help" class="text-body-sm text-on-surface-variant">
+                BFS finds the fewest hops. DFS finds the first route. A* finds the minimum walking distance.
+              </p>
+            </fieldset>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <button id="find-route-btn" disabled data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">route</span>
+            <span data-design-text-token="label-lg">Find Route</span>
+          </button>
+          <button id="compare-all-btn" disabled data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2.5 rounded bg-surface-container-lowest text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">compare_arrows</span>
+            <span data-design-text-token="label-lg">Compare All</span>
+          </button>
+        </div>
+      </section><section class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm p-gutter-md flex min-w-0 flex-col gap-gutter-md" aria-labelledby="map-heading">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div><h2 id="map-heading" class="font-headline text-headline-md">Campus network</h2>
+          <p class="text-body-sm text-on-surface-variant">Schematic &middot; projected coordinates</p></div>
+        <span aria-label="North is up" class="rounded border border-outline-variant bg-surface px-2 py-1 text-label-sm">N &uarr;</span>
+      </div>
+      <div aria-label="Map legend" class="panel-legend text-label-sm text-on-surface-variant">
+        <span><span class="mr-1 inline-block h-1 w-4 rounded bg-primary" aria-hidden="true"></span> Route</span>
+        <span><span aria-hidden="true">&loz;</span> Current step</span>
+        <span><span aria-hidden="true">&#9675;</span> Earlier step</span>
+      </div>
+      <div class="map-plot rounded-lg border border-outline-variant bg-surface">
+      <svg viewBox="0 0 800 380" class="block w-full h-auto" role="img" aria-label="North-up schematic of the four approved campus locations">
+        <defs><pattern id="campus-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <path d="M40 0H0V40" fill="none" stroke="#CBD5E1" stroke-width=".6"/></pattern></defs>
+        <rect width="800" height="380" fill="url(#campus-grid)"/>
+        <g stroke="#64748B" stroke-width="3" stroke-linecap="round"><line x1="102.22" y1="160.49" x2="100.00" y2="198.94"/><line x1="100.00" y1="198.94" x2="353.05" y2="235.51"/><line x1="353.05" y1="235.51" x2="700.00" y2="85.00"/></g>
+        <g stroke="#1D4ED8" stroke-width="7" stroke-linecap="round"><line x1="102.22" y1="160.49" x2="100.00" y2="198.94" data-route-edge="smiu-main-building fountain-garden" hidden/><line x1="100.00" y1="198.94" x2="353.05" y2="235.51" data-route-edge="fountain-garden talpur-house" hidden/><line x1="353.05" y1="235.51" x2="700.00" y2="85.00" data-route-edge="talpur-house it-tower" hidden/></g>
+        <circle cx="102.22" cy="160.49" r="14" fill="#CCFBF1" stroke="#0F766E" stroke-width="2" data-earlier="smiu-main-building" hidden/><circle cx="102.22" cy="160.49" r="8" fill="#14213D" stroke="#FFFFFF" stroke-width="2"/><rect x="89.22" y="147.49" width="26" height="26" transform="rotate(45 102.22 160.49)" fill="none" stroke="#0F766E" stroke-width="4" data-current="smiu-main-building" hidden/><circle cx="100.00" cy="198.94" r="14" fill="#CCFBF1" stroke="#0F766E" stroke-width="2" data-earlier="fountain-garden" hidden/><circle cx="100.00" cy="198.94" r="8" fill="#14213D" stroke="#FFFFFF" stroke-width="2"/><rect x="87.00" y="185.94" width="26" height="26" transform="rotate(45 100.00 198.94)" fill="none" stroke="#0F766E" stroke-width="4" data-current="fountain-garden" hidden/><circle cx="353.05" cy="235.51" r="14" fill="#CCFBF1" stroke="#0F766E" stroke-width="2" data-earlier="talpur-house" hidden/><circle cx="353.05" cy="235.51" r="8" fill="#14213D" stroke="#FFFFFF" stroke-width="2"/><rect x="340.05" y="222.51" width="26" height="26" transform="rotate(45 353.05 235.51)" fill="none" stroke="#0F766E" stroke-width="4" data-current="talpur-house" hidden/><circle cx="700.00" cy="85.00" r="14" fill="#CCFBF1" stroke="#0F766E" stroke-width="2" data-earlier="it-tower" hidden/><circle cx="700.00" cy="85.00" r="8" fill="#14213D" stroke="#FFFFFF" stroke-width="2"/><rect x="687.00" y="72.00" width="26" height="26" transform="rotate(45 700.00 85.00)" fill="none" stroke="#0F766E" stroke-width="4" data-current="it-tower" hidden/>
+      </svg>
+      <div class="map-point-label map-point-label--west" style="left:12.777%;top:42.235%">SMIU Main Building<span class="point-role" data-node-role="smiu-main-building" hidden></span></div><div class="map-point-label map-point-label--below map-point-label--west" style="left:12.500%;top:52.353%">Fountain Garden<span class="point-role" data-node-role="fountain-garden" hidden></span></div><div class="map-point-label map-point-label--below map-point-label--stagger" style="left:44.131%;top:61.975%">Talpur House<span class="point-role" data-node-role="talpur-house" hidden></span></div><div class="map-point-label map-point-label--below map-point-label--east" style="left:87.500%;top:22.368%">IT Tower<span class="point-role" data-node-role="it-tower" hidden></span></div>
+      <div id="map-loading" class="absolute inset-0 z-10 flex items-center justify-center rounded-lg bg-white/90 p-4 text-center font-label text-label-lg" hidden><span id="map-loading-text"></span></div>
+    </div>
+    <ul aria-label="Approved walking distances" class="link-list grid gap-1.5 text-body-sm text-on-surface-variant"><li><span>SMIU Main Building &harr; Fountain Garden</span><strong class="tabular-nums">12.93 m</strong></li><li><span>Fountain Garden &harr; Talpur House</span><strong class="tabular-nums">105.93 m</strong></li><li><span>Talpur House &harr; IT Tower</span><strong class="tabular-nums">127.29 m</strong></li></ul>
+      <div id="viz-controls" class="flex flex-wrap items-center gap-gutter-md rounded-lg border border-outline-variant bg-surface-container-low p-gutter-sm">
+      <div class="flex flex-wrap gap-1"><button id="viz-play-btn" type="button" aria-label="Play exploration" disabled class="inline-flex items-center justify-center rounded border border-outline-variant bg-primary text-on-primary"><span id=viz-play-icon class="material-symbols-outlined" aria-hidden="true">play_arrow</span></button><button id="viz-prev-btn" type="button" aria-label="Previous step" disabled class="inline-flex items-center justify-center rounded border border-outline-variant bg-white"><span class="material-symbols-outlined" aria-hidden="true">skip_previous</span></button><button id="viz-next-btn" type="button" aria-label="Next step" disabled class="inline-flex items-center justify-center rounded border border-outline-variant bg-white"><span class="material-symbols-outlined" aria-hidden="true">skip_next</span></button><button id="viz-restart-btn" type="button" aria-label="Restart exploration" disabled class="inline-flex items-center justify-center rounded border border-outline-variant bg-white"><span class="material-symbols-outlined" aria-hidden="true">replay</span></button></div>
+      <label class="flex-1 min-w-[120px]"><span class="sr-only">Exploration step</span>
+        <input id="viz-slider" class="w-full accent-secondary" type="range" min="0" max="0" value="0" disabled>
+      </label>
+      <p id="viz-step-indicator" class="w-full text-body-sm tabular-nums">Exploration appears after a search</p>
+      <p id="reduced-motion-note" class="text-body-sm" hidden>Reduced motion is enabled. Use the step controls or scrubber.</p>
+    </div>
+    </section><section id="route-results" class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm p-gutter-md flex flex-col gap-gutter-md" hidden aria-labelledby="route-heading">
+      <header class="flex flex-wrap items-start justify-between gap-2">
+        <div><h2 id="route-heading" class="font-headline text-headline-md">Route results</h2>
+          <p id="result-algorithm" class="text-body-sm text-on-surface-variant"></p></div>
+        <span id="route-status" class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Route found</span>
+      </header>
+      <dl class="grid grid-cols-2 gap-gutter-sm"><div class="rounded border border-outline-variant bg-surface-container-low p-gutter-sm"><dt class="text-label-md text-on-surface-variant">Walking distance</dt><dd id="distance" class="text-body-sm font-semibold tabular-nums">&mdash;</dd></div><div class="rounded border border-outline-variant bg-surface-container-low p-gutter-sm"><dt class="text-label-md text-on-surface-variant">Hops</dt><dd id="hops" class="text-body-sm font-semibold tabular-nums">&mdash;</dd></div><div class="rounded border border-outline-variant bg-surface-container-low p-gutter-sm"><dt class="text-label-md text-on-surface-variant">Nodes expanded</dt><dd id="expanded" class="text-body-sm font-semibold tabular-nums">&mdash;</dd></div><div class="rounded border border-outline-variant bg-surface-container-low p-gutter-sm"><dt class="text-label-md text-on-surface-variant">Search time</dt><dd id="time" class="text-body-sm font-semibold tabular-nums">&mdash;</dd></div></dl>
+      <h3 id="itinerary-heading" class="font-headline text-headline-sm">Ordered route itinerary</h3>
+      <ol id="itinerary" class="flex list-decimal flex-col gap-gutter-sm text-body-sm"></ol>
+    </section><section id="comparison" hidden aria-labelledby="comparison-title" class="flex flex-col gap-gutter-md">
+      <h2 id="comparison-title" class="font-headline text-headline-md">Algorithm comparison</h2>
+      <div class="grid grid-cols-1 gap-gutter-md"><article data-result="BFS" class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-headline text-headline-md">BFS</h3>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Route found</span></div>
+          <dl class="grid grid-cols-2 gap-gutter-sm"><div class="rounded border border-outline-variant bg-surface-container-low p-gutter-sm"><dt class="text-label-md text-on-surface-variant">Walking distance</dt><dd data-distance class="text-body-sm font-semibold tabular-nums">&mdash;</dd></div><div class="rounded border border-outline-variant bg-surface-container-low p-gutter-sm"><dt class="text-label-md text-on-surface-variant">Hops</dt><dd data-hops class="text-body-sm font-semibold tabular-nums">&mdash;</dd></div><div class="rounded border border-outline-variant bg-surface-container-low p-gutter-sm"><dt class="text-label-md text-on-surface-variant">Nodes expanded</dt><dd data-expanded class="text-body-sm font-semibold tabular-nums">&mdash;</dd></div><div class="rounded border border-outline-variant bg-surface-container-low p-gutter-sm"><dt class="text-label-md text-on-surface-variant">Search time</dt><dd data-time class="text-body-sm font-semibold tabular-nums">&mdash; ms (live)</dd></div></dl>
+          <button type="button" class="show-on-map rounded border border-outline-variant bg-white px-3 py-2 font-label text-label-md text-primary hover:bg-primary-container w-full" aria-pressed="false" data-algorithm="BFS">Show on map</button>
+        </article><article data-result="DFS" class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-headline text-headline-md">DFS</h3>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Route found</span></div>
+          <dl class="grid grid-cols-2 gap-gutter-sm"><div class="rounded border border-outline-variant bg-surface-container-low p-gutter-sm"><dt class="text-label-md text-on-surface-variant">Walking distance</dt><dd data-distance class="text-body-sm font-semibold tabular-nums">&mdash;</dd></div><div class="rounded border border-outline-variant bg-surface-container-low p-gutter-sm"><dt class="text-label-md text-on-surface-variant">Hops</dt><dd data-hops class="text-body-sm font-semibold tabular-nums">&mdash;</dd></div><div class="rounded border border-outline-variant bg-surface-container-low p-gutter-sm"><dt class="text-label-md text-on-surface-variant">Nodes expanded</dt><dd data-expanded class="text-body-sm font-semibold tabular-nums">&mdash;</dd></div><div class="rounded border border-outline-variant bg-surface-container-low p-gutter-sm"><dt class="text-label-md text-on-surface-variant">Search time</dt><dd data-time class="text-body-sm font-semibold tabular-nums">&mdash; ms (live)</dd></div></dl>
+          <button type="button" class="show-on-map rounded border border-outline-variant bg-white px-3 py-2 font-label text-label-md text-primary hover:bg-primary-container w-full" aria-pressed="false" data-algorithm="DFS">Show on map</button>
+        </article><article data-result="A*" class="bg-surface-container-lowest border border-outline-variant rounded-lg shadow-sm p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2"><h3 class="font-headline text-headline-md">A*</h3>
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label text-label-sm">Route found</span></div>
+          <dl class="grid grid-cols-2 gap-gutter-sm"><div class="rounded border border-outline-variant bg-surface-container-low p-gutter-sm"><dt class="text-label-md text-on-surface-variant">Walking distance</dt><dd data-distance class="text-body-sm font-semibold tabular-nums">&mdash;</dd></div><div class="rounded border border-outline-variant bg-surface-container-low p-gutter-sm"><dt class="text-label-md text-on-surface-variant">Hops</dt><dd data-hops class="text-body-sm font-semibold tabular-nums">&mdash;</dd></div><div class="rounded border border-outline-variant bg-surface-container-low p-gutter-sm"><dt class="text-label-md text-on-surface-variant">Nodes expanded</dt><dd data-expanded class="text-body-sm font-semibold tabular-nums">&mdash;</dd></div><div class="rounded border border-outline-variant bg-surface-container-low p-gutter-sm"><dt class="text-label-md text-on-surface-variant">Search time</dt><dd data-time class="text-body-sm font-semibold tabular-nums">&mdash; ms (live)</dd></div></dl>
+          <button type="button" class="show-on-map rounded border border-outline-variant bg-white px-3 py-2 font-label text-label-md text-primary hover:bg-primary-container w-full" aria-pressed="false" data-algorithm="A*">Show on map</button>
+        </article></div>
+    </section></main>
+<script id="verified-examples" type="application/json">{"locations": {"smiu-main-building": "SMIU Main Building", "fountain-garden": "Fountain Garden", "talpur-house": "Talpur House", "it-tower": "IT Tower"}, "start": "smiu-main-building", "goal": "it-tower", "connections": [{"from": "smiu-main-building", "to": "fountain-garden", "metres": 12.93}, {"from": "fountain-garden", "to": "talpur-house", "metres": 105.93}, {"from": "talpur-house", "to": "it-tower", "metres": 127.29}], "endToEnd": [{"algorithm": "BFS", "found": true, "route": ["smiu-main-building", "fountain-garden", "talpur-house", "it-tower"], "visited_nodes": ["smiu-main-building", "fountain-garden", "talpur-house", "it-tower"], "exploration_order": ["smiu-main-building", "fountain-garden", "talpur-house", "it-tower"], "nodes_expanded": 3, "hop_count": 3, "distance_m": 246.15}, {"algorithm": "DFS", "found": true, "route": ["smiu-main-building", "fountain-garden", "talpur-house", "it-tower"], "visited_nodes": ["smiu-main-building", "fountain-garden", "talpur-house", "it-tower"], "exploration_order": ["smiu-main-building", "fountain-garden", "talpur-house", "it-tower"], "nodes_expanded": 3, "hop_count": 3, "distance_m": 246.15}, {"algorithm": "A*", "found": true, "route": ["smiu-main-building", "fountain-garden", "talpur-house", "it-tower"], "visited_nodes": ["smiu-main-building", "fountain-garden", "talpur-house", "it-tower"], "exploration_order": ["smiu-main-building", "fountain-garden", "talpur-house", "it-tower"], "nodes_expanded": 3, "hop_count": 3, "distance_m": 246.15}], "same": [{"algorithm": "BFS", "found": true, "route": ["smiu-main-building"], "visited_nodes": ["smiu-main-building"], "exploration_order": ["smiu-main-building"], "nodes_expanded": 0, "hop_count": 0, "distance_m": 0.0}, {"algorithm": "DFS", "found": true, "route": ["smiu-main-building"], "visited_nodes": ["smiu-main-building"], "exploration_order": ["smiu-main-building"], "nodes_expanded": 0, "hop_count": 0, "distance_m": 0.0}, {"algorithm": "A*", "found": true, "route": ["smiu-main-building"], "visited_nodes": ["smiu-main-building"], "exploration_order": ["smiu-main-building"], "nodes_expanded": 0, "hop_count": 0, "distance_m": 0.0}]}</script>
+<script>
+(() => {
+  const get = (id) => document.getElementById(id);
+  const data = JSON.parse(get('verified-examples').textContent);
+  const start = get('start-select');
+  const goal = get('dest-select');
+  const find = get('find-route-btn');
+  const compare = get('compare-all-btn');
+  const slider = get('viz-slider');
+  const play = get('viz-play-btn');
+  const previous = get('viz-prev-btn');
+  const next = get('viz-next-btn');
+  const restart = get('viz-restart-btn');
+  const comparison = get('comparison');
+  const stateSelect = get('preview-state-select');
+  const stateButtons = document.querySelectorAll('.preview-state');
+  const showButtons = document.querySelectorAll('.show-on-map');
+  const algorithmRadios = document.querySelectorAll('input[name="algorithm"]');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const labels = {bfs: 'BFS', dfs: 'DFS', astar: 'A*'};
+  const successScenes = ['route', 'same', 'comparison', 'exploration'];
+  let scene = 'initial';
+  let active = null;
+  let results = null;
+  let step = 0;
+  let timer = null;
+  let pendingAction = 'find';
+
+  function markField(id, message) {
+    get(id).setAttribute('aria-invalid', String(Boolean(message)));
+    const fieldMessage = get(id + '-error');
+    fieldMessage.textContent = message;
+    fieldMessage.hidden = !message;
+  }
+
+  function setStatus(text, failure = false, retry = false) {
+    const banner = get('state-banner');
+    banner.hidden = !text;
+    banner.classList.toggle('bg-primary-container', !failure);
+    banner.classList.toggle('bg-error-container', failure);
+    get('state-message').textContent = text;
+    get('retry').hidden = !retry;
+  }
+
+  function stopPlayback() {
+    clearInterval(timer);
+    timer = null;
+    get('viz-play-icon').textContent = 'play_arrow';
+    play.setAttribute('aria-label', 'Play exploration');
+  }
+
+  function drawStep() {
+    const order = active?.exploration_order ?? [];
+    const current = order[step];
+    const earlier = order.slice(0, step);
+    slider.value = step;
+    slider.max = Math.max(0, order.length - 1);
+    slider.setAttribute('aria-valuetext', current ?
+      'Step ' + (step + 1) + ' of ' + order.length + ', ' + data.locations[current] : 'No exploration steps');
+    get('viz-step-indicator').textContent = current ?
+      'Step ' + (step + 1) + ' / ' + order.length + ' \u00b7 ' + data.locations[current] :
+      'Exploration appears after a search';
+    slider.disabled = order.length < 2;
+    previous.disabled = !current || step === 0;
+    next.disabled = !current || step >= order.length - 1;
+    restart.disabled = !current || (step === 0 && timer === null);
+    play.disabled = order.length < 2 || step >= order.length - 1 || reducedMotion.matches;
+    get('reduced-motion-note').hidden = !reducedMotion.matches || !current;
+    for (const element of document.querySelectorAll('[data-earlier]')) {
+      element.toggleAttribute('hidden', !earlier.includes(element.dataset.earlier));
+    }
+    for (const element of document.querySelectorAll('[data-current]')) {
+      element.toggleAttribute('hidden', element.dataset.current !== current);
+    }
+  }
+
+  function moveTo(index) {
+    const last = (active?.exploration_order.length ?? 1) - 1;
+    step = Math.max(0, Math.min(last, index));
+    if (step >= last) stopPlayback();
+    drawStep();
+  }
+
+  function chooseResult(result) {
+    stopPlayback();
+    active = result;
+    const route = result?.route ?? [];
+    const routeSegments = route.slice(1).map((id, index) => route[index] + ' ' + id);
+    for (const element of document.querySelectorAll('[data-route-edge]')) {
+      const [source, target] = element.dataset.routeEdge.split(' ');
+      const inRoute = routeSegments.includes(source + ' ' + target) ||
+        routeSegments.includes(target + ' ' + source);
+      element.toggleAttribute('hidden', !inRoute);
+    }
+    for (const element of document.querySelectorAll('[data-node-role]')) {
+      const id = element.dataset.nodeRole;
+      const first = route[0] === id;
+      const last = route.at(-1) === id;
+      element.textContent = first && last ? 'Start and destination' :
+        first ? 'Start' : last ? 'Destination' : '';
+      element.hidden = !element.textContent;
+    }
+
+    const hasResult = Boolean(result) || scene === 'no-route';
+    get('route-results').hidden = !hasResult;
+    get('route-status').textContent = result?.found ? 'Route found' : 'No route found';
+    get('result-algorithm').textContent = result?.algorithm ?? '';
+    get('distance').textContent = result?.distance_m != null ? result.distance_m.toFixed(2) + ' m' : '\u2014';
+    get('hops').textContent = result?.hop_count ?? '\u2014';
+    get('expanded').textContent = result?.nodes_expanded ?? '\u2014';
+    get('time').textContent = result ? '\u2014 ms (live)' : '\u2014';
+    const itinerary = get('itinerary');
+    itinerary.replaceChildren();
+    route.forEach((id, index) => {
+      const row = document.createElement('li');
+      row.className = 'flex items-start justify-between gap-gutter-sm';
+      const name = document.createElement('span');
+      name.textContent = data.locations[id];
+      const detail = document.createElement('span');
+      detail.className = 'font-label text-label-sm text-on-surface-variant text-right';
+      const link = data.connections.find(({from, to}) => (from === route[index - 1] && to === id) ||
+        (to === route[index - 1] && from === id));
+      if (route.length === 1) detail.textContent = 'Start and destination';
+      else if (index === 0) detail.textContent = 'Start';
+      else if (link) detail.textContent = (index === route.length - 1 ? 'Destination \u00b7 ' : '') +
+        '+' + link.metres.toFixed(2) + ' m';
+      row.append(name, detail);
+      itinerary.append(row);
+    });
+    get('itinerary-heading').hidden = !route.length;
+    for (const button of showButtons) {
+      button.setAttribute('aria-pressed', String(Boolean(results) && button.dataset.algorithm === result?.algorithm));
+      button.textContent = button.getAttribute('aria-pressed') === 'true' ? 'Showing on map' : 'Show on map';
+    }
+    step = 0;
+    drawStep();
+  }
+
+  function updateActions() {
+    const locked = ['campus-loading', 'pending'].includes(scene);
+    const ready = Boolean(start.value && goal.value);
+    for (const button of [find, compare]) button.disabled = locked || !ready;
+    for (const control of [start, goal, ...algorithmRadios]) control.disabled = scene === 'campus-loading';
+    get('map-loading').hidden = !locked;
+    get('map-loading-text').textContent = scene === 'campus-loading' ?
+      'Loading campus network\u2026' : pendingAction === 'compare' ? 'Comparing algorithms\u2026' : 'Finding route\u2026';
+  }
+
+  function selectScene(name, useExampleSelection = true) {
+    const previewState = name;
+    if (name === 'pending' || name === 'compare-pending') {
+      pendingAction = name === 'compare-pending' ? 'compare' : 'find';
+      name = 'pending';
+    }
+    scene = name;
+    if (stateSelect) stateSelect.value = previewState;
+    for (const button of stateButtons) {
+      button.setAttribute('aria-pressed', String(button.dataset.scene === previewState));
+    }
+
+    if (useExampleSelection) {
+      const empty = ['campus-loading', 'initial', 'no-route'].includes(name);
+      start.value = empty ? '' : data.start;
+      goal.value = empty || name === 'invalid' || name === 'unknown' ? '' :
+        name === 'same' ? data.start : data.goal;
+    }
+
+    let message = '';
+    let failure = false;
+    let retry = false;
+    markField('dest-select', '');
+    switch (name) {
+      case 'campus-loading': message = 'Loading campus locations and network\u2026'; break;
+      case 'initial': message = 'Choose a start location and destination.'; break;
+      case 'ready': message = 'Choose Find Route or Compare All.'; break;
+      case 'pending': message = pendingAction === 'compare' ? 'Comparing algorithms\u2026' : 'Finding route\u2026'; break;
+      case 'same': message = 'The start and destination are the same location.'; break;
+      case 'no-route': message = 'No route found. This design state has no example endpoint pair.'; break;
+      case 'unknown':
+        markField('dest-select', 'Select the destination again from the available locations.');
+        message = 'The selected destination is unavailable. Review the locations.';
+        failure = true;
+        break;
+      case 'invalid':
+        markField('dest-select', 'Choose a destination.');
+        message = 'Review the highlighted field.';
+        failure = true;
+        break;
+      case 'error':
+        message = 'The routing service is unavailable. Retry when the connection returns.';
+        failure = true;
+        retry = true;
+        break;
+      case 'unsupported':
+        message = 'This preview uses Main Building to IT Tower and Main Building to itself.';
+        break;
+      default:
+        message = name === 'comparison' ? 'Comparison ready for BFS, DFS, and A*.' :
+          'Route ready. Select Play or step through the exploration.';
+    }
+    setStatus(message, failure, retry);
+
+    const choice = document.querySelector('input[name="algorithm"]:checked').value;
+    const samePlace = start.value === goal.value;
+    const sample = samePlace ? data.same : data.endToEnd;
+    results = name === 'comparison' ? sample : null;
+    comparison.hidden = !results;
+    if (results) {
+      for (const card of comparison.querySelectorAll('[data-result]')) {
+        const result = results.find((entry) => entry.algorithm === card.dataset.result);
+        card.querySelector('[data-distance]').textContent = result.distance_m.toFixed(2) + ' m';
+        card.querySelector('[data-hops]').textContent = result.hop_count;
+        card.querySelector('[data-expanded]').textContent = result.nodes_expanded;
+      }
+    }
+    chooseResult(successScenes.includes(name) ? sample.find((entry) => entry.algorithm === labels[choice]) : null);
+    updateActions();
+  }
+
+  function requestPreview(action) {
+    pendingAction = action;
+    const sameExample = start.value === data.start && goal.value === data.start;
+    const fullExample = start.value === data.start && goal.value === data.goal;
+    if (!sameExample && !fullExample) {
+      selectScene('unsupported', false);
+      return;
+    }
+    selectScene(action === 'compare' ? 'comparison' : sameExample ? 'same' : 'route', false);
+  }
+
+  for (const button of stateButtons) button.addEventListener('click', () => selectScene(button.dataset.scene));
+  stateSelect?.addEventListener('change', () => selectScene(stateSelect.value));
+  for (const select of [start, goal]) {
+    select.addEventListener('change', () => selectScene(start.value && goal.value ? 'ready' : 'initial', false));
+  }
+  for (const radio of algorithmRadios) {
+    radio.addEventListener('change', () => {
+      if (!results && active) selectScene('ready', false);
+    });
+  }
+  find.addEventListener('click', () => requestPreview('find'));
+  compare.addEventListener('click', () => requestPreview('compare'));
+  get('retry').addEventListener('click', () => requestPreview(pendingAction));
+  for (const button of showButtons) {
+    button.addEventListener('click', () => {
+      if (!results) return;
+      chooseResult(results.find((result) => result.algorithm === button.dataset.algorithm));
+      get('state-message').textContent = button.dataset.algorithm + ' route selected. Exploration is paused at step one.';
+    });
+  }
+  previous.addEventListener('click', () => { stopPlayback(); moveTo(step - 1); });
+  next.addEventListener('click', () => { stopPlayback(); moveTo(step + 1); });
+  restart.addEventListener('click', () => { stopPlayback(); moveTo(0); });
+  slider.addEventListener('input', () => { stopPlayback(); moveTo(Number(slider.value)); });
+  play.addEventListener('click', () => {
+    if (timer !== null) {
+      stopPlayback();
+      drawStep();
+      return;
+    }
+    get('viz-play-icon').textContent = 'pause';
+    play.setAttribute('aria-label', 'Pause exploration');
+    timer = setInterval(() => moveTo(step + 1), 700);
+    drawStep();
+  });
+  reducedMotion.addEventListener('change', () => { stopPlayback(); drawStep(); });
+  selectScene('initial');
+})();
+</script>
+</body></html>

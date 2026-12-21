@@ -1,0 +1,134 @@
+{
+  "metadata": {
+    "coordinate_reference_system": "EPSG:32642",
+    "distance_unit": "m",
+    "heuristic_scale": 0.985,
+    "sources": [
+      {
+        "id": "google-maps-satellite",
+        "reference": "Google Maps satellite view, as supplied and confirmed by the project owner",
+        "method": "Confirmed outdoor pins and manual path distance measurements. WGS 84 geographic coordinates (EPSG:4326) projected to WGS 84 / UTM zone 42N (EPSG:32642) using the fourth-order Krüger series for Transverse Mercator. Projected metres are rounded to the nearest millimetre."
+      }
+    ]
+  },
+  "nodes": [
+    {
+      "id": "smiu-main-building",
+      "name": "SMIU Main Building",
+      "type": "destination",
+      "routing_point": "Confirmed outdoor pin for SMIU Main Building.",
+      "source_coordinates": {
+        "latitude": 24.85056859841438,
+        "longitude": 67.00411366981363
+      },
+      "coordinates": {
+        "x": 298326.216,
+        "y": 2749878.181
+      },
+      "source_ids": [
+        "google-maps-satellite"
+      ]
+    },
+    {
+      "id": "fountain-garden",
+      "name": "Fountain Garden",
+      "type": "destination",
+      "routing_point": "Confirmed outdoor pin for Fountain Garden.",
+      "source_coordinates": {
+        "latitude": 24.850450308230254,
+        "longitude": 67.00410809127307
+      },
+      "coordinates": {
+        "x": 298325.46,
+        "y": 2749865.087
+      },
+      "source_ids": [
+        "google-maps-satellite"
+      ]
+    },
+    {
+      "id": "talpur-house",
+      "name": "Talpur House",
+      "type": "destination",
+      "routing_point": "Confirmed outdoor pin for Talpur House.",
+      "source_coordinates": {
+        "latitude": 24.850349303110892,
+        "longitude": 67.00496237485392
+      },
+      "coordinates": {
+        "x": 298411.64,
+        "y": 2749852.634
+      },
+      "source_ids": [
+        "google-maps-satellite"
+      ]
+    },
+    {
+      "id": "it-tower",
+      "name": "IT Tower",
+      "type": "destination",
+      "routing_point": "Confirmed outdoor pin for IT Tower.",
+      "source_coordinates": {
+        "latitude": 24.85082755553631,
+        "longitude": 67.00612377135982
+      },
+      "coordinates": {
+        "x": 298529.799,
+        "y": 2749903.892
+      },
+      "source_ids": [
+        "google-maps-satellite"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "from_node_id": "smiu-main-building",
+      "to_node_id": "fountain-garden",
+      "distance_m": 12.93,
+      "source_ids": [
+        "google-maps-satellite"
+      ]
+    },
+    {
+      "from_node_id": "fountain-garden",
+      "to_node_id": "smiu-main-building",
+      "distance_m": 12.93,
+      "source_ids": [
+        "google-maps-satellite"
+      ]
+    },
+    {
+      "from_node_id": "fountain-garden",
+      "to_node_id": "talpur-house",
+      "distance_m": 105.93,
+      "source_ids": [
+        "google-maps-satellite"
+      ]
+    },
+    {
+      "from_node_id": "talpur-house",
+      "to_node_id": "fountain-garden",
+      "distance_m": 105.93,
+      "source_ids": [
+        "google-maps-satellite"
+      ]
+    },
+    {
+      "from_node_id": "talpur-house",
+      "to_node_id": "it-tower",
+      "distance_m": 127.29,
+      "source_ids": [
+        "google-maps-satellite"
+      ]
+    },
+    {
+      "from_node_id": "it-tower",
+      "to_node_id": "talpur-house",
+      "distance_m": 127.29,
+      "source_ids": [
+        "google-maps-satellite"
+      ]
+    }
+  ]
+}

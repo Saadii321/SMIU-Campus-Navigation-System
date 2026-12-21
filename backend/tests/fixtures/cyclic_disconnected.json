@@ -1,0 +1,87 @@
+{
+  "metadata": {
+    "distance_unit": "m",
+    "heuristic_scale": 0.985
+  },
+  "nodes": [
+    {
+      "id": "s",
+      "coordinates": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "a-far",
+      "coordinates": {
+        "x": 1,
+        "y": 0
+      }
+    },
+    {
+      "id": "b-near",
+      "coordinates": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "c-near",
+      "coordinates": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "x",
+      "coordinates": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "g",
+      "coordinates": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from_node_id": "s",
+      "to_node_id": "x",
+      "distance_m": 10
+    },
+    {
+      "from_node_id": "s",
+      "to_node_id": "c-near",
+      "distance_m": 2
+    },
+    {
+      "from_node_id": "s",
+      "to_node_id": "b-near",
+      "distance_m": 2
+    },
+    {
+      "from_node_id": "s",
+      "to_node_id": "a-far",
+      "distance_m": 1.015
+    },
+    {
+      "from_node_id": "b-near",
+      "to_node_id": "x",
+      "distance_m": 1
+    },
+    {
+      "from_node_id": "c-near",
+      "to_node_id": "x",
+      "distance_m": 1
+    },
+    {
+      "from_node_id": "x",
+      "to_node_id": "s",
+      "distance_m": 1
+    }
+  ]
+}
